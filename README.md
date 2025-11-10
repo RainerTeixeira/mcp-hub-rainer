@@ -13,6 +13,24 @@ Sistema desenvolvido para gestão de conhecimento, workflows de aprovação, an�
 
 ## 📖 Documentação
 
+### 🚀 Getting Started
+
+- **[Setup Guide](docs/setup/SETUP_GUIDE.md)** - Complete setup and installation guide
+- **[Quick Reference](docs/reference/COMANDOS_RAPIDOS.md)** - Quick command reference
+- **[Docker Guide](docs/docker/)** - Docker setup and configuration
+
+### 🤝 Contributing
+
+- **[Contributing Guide](docs/contributing/CONTRIBUTING.md)** - How to contribute to the project
+- **[Security Policy](docs/security/SECURITY.md)** - Security guidelines and vulnerability reporting
+
+### 📚 Guides
+
+- [Frontend Configuration](docs/guides/RESUMO_CONFIGURACAO_FRONTEND.md)
+- [Testing Guide](docs/guides/TESTE_PASSO_A_PASSO.md)
+- [MCP Global Setup](docs/guides/MCP_GLOBAL_SETUP.md)
+- [MCP Complete Setup](docs/guides/MCP_COMPLETE_SETUP.md)
+
 ### 🔗 API e Integração
 
 - [Documentação da API](docs/API_DOCUMENTATION.md)
@@ -23,9 +41,7 @@ Sistema desenvolvido para gestão de conhecimento, workflows de aprovação, an�
 - [Guia de Instalação](docs/setup/INSTALL.md)
 - [Configuração do Ambiente](docs/setup/ENV_SETUP.md)
 - [Resumo das Configurações](docs/setup/ENV_CONFIGURATION_SUMMARY.md)
-- [Guia Docker Compose](docs/docker/DOCKER_COMPOSE_GUIDE.md) 🆕
-- [Configuração Global de MCPs](docs/guides/MCP_GLOBAL_SETUP.md) 🆕
-- [Configuração Completa de MCPs](docs/guides/MCP_COMPLETE_SETUP.md)
+- [Guia Docker Compose](docs/docker/DOCKER_COMPOSE_GUIDE.md)
 - [Quick Start MCPs](docs/guides/MCP_QUICK_START.md)
 
 ### 📊 Análise e Arquitetura

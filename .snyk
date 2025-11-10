@@ -1,0 +1,28 @@
+# Snyk (https://snyk.io) policy file
+
+# Ignores
+ignore:
+  # Ignore specific vulnerabilities (add as needed)
+  # Example:
+  # 'SNYK-JS-LODASH-590103':
+  #   - '*':
+  #     reason: 'Not applicable to our use case'
+  #     expires: '2024-12-31'
+
+# Patch
+patch: {}
+
+# Language settings
+language-settings:
+  javascript:
+    # Ignore dev dependencies in production
+    ignore-dev-dependencies: true
+
+# Exclude paths
+exclude:
+  - test/**
+  - coverage/**
+  - dist/**
+  - node_modules/**
+  - knowledge-management-frontend/node_modules/**
+
