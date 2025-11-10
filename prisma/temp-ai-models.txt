@@ -1,0 +1,31 @@
+model CodeAnalysis {
+  id          String    @id @default(uuid())
+  content     String
+  language    String
+  type        String
+  score       Float?
+  metrics     AIMetric[]
+  suggestions String[]
+  userId      String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("code_analysis")
+}
+
+model AIMetric {
+  id             String       @id @default(uuid())
+  name           String
+  value          Float
+  description    String?
+  type           String
+  codeAnalysisId String
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  codeAnalysis   CodeAnalysis @relation(fields: [codeAnalysisId], references: [id], onDelete: Cascade)
+
+  @@index([codeAnalysisId])
+  @@map("ai_metrics")
+}

@@ -1,0 +1,63 @@
+{
+  "mcpServers": {
+    "code-intelligence": {
+      "command": "docker",
+      "args": [
+        "exec",
+        "-i",
+        "rainers-code-intelligence-mcp",
+        "node",
+        "/app/server.js"
+      ],
+      "env": {
+        "NEXT_PUBLIC_API_URL": "http://localhost:5000",
+        "API_PREFIX": "api"
+      }
+    },
+    "git-manager": {
+      "command": "docker",
+      "args": [
+        "exec",
+        "-i",
+        "rainers-git-manager-mcp",
+        "node",
+        "/app/server.js"
+      ],
+      "env": {
+        "PROJECT_ROOT": "C:\\Desenvolvimento\\mcp-hub-rainer"
+      }
+    },
+    "filesystem-manager": {
+      "command": "docker",
+      "args": [
+        "exec",
+        "-i",
+        "rainers-filesystem-manager-mcp",
+        "node",
+        "/app/server.js"
+      ],
+      "env": {
+        "PROJECT_ROOT": "C:\\Desenvolvimento\\mcp-hub-rainer"
+      }
+    },
+    "database-viewer": {
+      "command": "docker",
+      "args": [
+        "exec",
+        "-i",
+        "rainers-database-viewer-mcp",
+        "node",
+        "/app/server.js"
+      ],
+      "env": {
+        "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/rainers_mcp_hub",
+        "POSTGRES_HOST": "localhost",
+        "POSTGRES_PORT": "5432",
+        "POSTGRES_USER": "postgres",
+        "POSTGRES_PASSWORD": "postgres",
+        "POSTGRES_DB": "rainers_mcp_hub"
+      }
+    }
+  }
+}
+

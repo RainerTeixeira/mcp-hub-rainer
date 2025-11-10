@@ -1,0 +1,373 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String             @id @default(uuid())
+  name             String?
+  email            String             @unique
+  password         String
+  role             UserRole           @default(USER)
+  emailVerified    Boolean            @default(false)
+  isActive         Boolean            @default(true)
+  lastLogin        DateTime?
+  refreshToken     String?
+  avatar           String?
+  settings         Json?              @default("{}")
+  metadata         Json?              @default("{}")
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  deletedAt        DateTime?
+  ai_sessions      ai_sessions[]
+  auth_tokens      auth_tokens[]
+  health_checks    health_checks[]
+  user_preferences user_preferences[]
+  user_sessions    user_sessions[]
+  workflows        Workflow[]
+  refreshTokens    RefreshToken[]
+  searchHistory    SearchHistory[]
+  codeAnalysis     CodeAnalysis[]
+
+  @@index([email])
+  @@index([isActive])
+  @@map("users")
+}
+
+model Workflow {
+  id                  String                @id @default(uuid())
+  name                String
+  description         String?
+  type                WorkflowType
+  status              WorkflowStatus        @default(DRAFT)
+  priority            Int                   @default(1)
+  config              Json?                 @default("{}")
+  metadata            Json?                 @default("{}")
+  startedAt           DateTime?
+  completedAt         DateTime?
+  scheduledFor        DateTime?
+  error               String?
+  retryCount          Int                   @default(0)
+  maxRetries          Int                   @default(3)
+  timeout             Int?
+  version             Int                   @default(1)
+  isActive            Boolean               @default(true)
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+  userId              String
+  ai_sessions         ai_sessions[]
+  workflow_executions workflow_executions[]
+  steps               WorkflowStep[]
+  users               User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([scheduledFor])
+  @@index([status])
+  @@index([type])
+  @@index([userId])
+  @@map("workflows")
+}
+
+model WorkflowStep {
+  id          String         @id @default(uuid())
+  name        String
+  description String?
+  type        String
+  order       Int
+  config      Json?          @default("{}")
+  status      WorkflowStatus @default(PENDING)
+  startedAt   DateTime?
+  completedAt DateTime?
+  error       String?
+  metadata    Json?          @default("{}")
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  workflowId  String
+  workflow    Workflow       @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([workflowId])
+  @@map("workflow_steps")
+}
+
+model ai_messages {
+  id           String      @id
+  role         String
+  content      String
+  name         String?
+  functionCall Json?
+  metadata     Json?       @default("{}")
+  createdAt    DateTime    @default(now())
+  sessionId    String
+  ai_sessions  ai_sessions @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+  @@index([role])
+  @@index([sessionId])
+}
+
+model ai_sessions {
+  id           String            @id
+  name         String?
+  description  String?
+  model        String
+  provider     AIServiceProvider
+  temperature  Float?            @default(0.7)
+  maxTokens    Int?
+  systemPrompt String?
+  metadata     Json?             @default("{}")
+  isActive     Boolean           @default(true)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime
+  userId       String?
+  workflowId   String?
+  ai_messages  ai_messages[]
+  users        User?             @relation(fields: [userId], references: [id])
+  workflows    Workflow?         @relation(fields: [workflowId], references: [id])
+
+  @@index([createdAt])
+  @@index([provider])
+  @@index([userId])
+  @@index([workflowId])
+}
+
+model auth_tokens {
+  id            String         @id
+  token         String         @unique
+  type          TokenType      @default(ACCESS)
+  expiresAt     DateTime
+  isRevoked     Boolean        @default(false)
+  ipAddress     String?
+  userAgent     String?
+  metadata      Json?          @default("{}")
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime
+  userId        String
+  users         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user_sessions user_sessions?
+
+  @@index([expiresAt])
+  @@index([token])
+  @@index([userId])
+}
+
+model health_checks {
+  id           String   @id
+  name         String
+  status       String
+  details      Json?    @default("{}")
+  responseTime Int?
+  error        String?
+  metadata     Json?    @default("{}")
+  checkedAt    DateTime @default(now())
+  userId       String?
+  users        User?    @relation(fields: [userId], references: [id])
+
+  @@index([checkedAt])
+  @@index([name])
+  @@index([status])
+}
+
+model system_metrics {
+  id         String   @id
+  name       String
+  value      Float
+  unit       String?
+  metadata   Json?    @default("{}")
+  recordedAt DateTime @default(now())
+
+  @@index([name])
+  @@index([recordedAt])
+}
+
+model user_preferences {
+  id        String   @id
+  key       String
+  value     Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime
+  userId    String
+  users     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, key])
+  @@index([userId])
+}
+
+model user_sessions {
+  id           String       @id
+  ipAddress    String
+  userAgent    String
+  deviceId     String?
+  isActive     Boolean      @default(true)
+  lastActivity DateTime     @default(now())
+  metadata     Json?        @default("{}")
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime
+  userId       String
+  authTokenId  String?      @unique
+  auth_tokens  auth_tokens? @relation(fields: [authTokenId], references: [id])
+  users        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([deviceId])
+  @@index([lastActivity])
+  @@index([userId])
+}
+
+model workflow_execution_steps {
+  id                  String              @id
+  name                String
+  status              WorkflowStatus      @default(PENDING)
+  input               Json?               @default("{}")
+  output              Json?               @default("{}")
+  startedAt           DateTime?
+  completedAt         DateTime?
+  error               String?
+  retryCount          Int                 @default(0)
+  executionDuration   Int?
+  metadata            Json?               @default("{}")
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime
+  executionId         String
+  workflow_executions workflow_executions @relation(fields: [executionId], references: [id], onDelete: Cascade)
+
+  @@index([executionId])
+  @@index([status])
+}
+
+model workflow_executions {
+  id                       String                     @id
+  status                   WorkflowStatus             @default(PENDING)
+  input                    Json?                      @default("{}")
+  output                   Json?                      @default("{}")
+  startedAt                DateTime                   @default(now())
+  completedAt              DateTime?
+  error                    String?
+  metadata                 Json?                      @default("{}")
+  createdAt                DateTime                   @default(now())
+  updatedAt                DateTime
+  workflowId               String
+  workflow_execution_steps workflow_execution_steps[]
+  workflows                Workflow                   @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+
+  @@index([startedAt])
+  @@index([status])
+  @@index([workflowId])
+}
+
+enum UserRole {
+  USER
+  ADMIN
+  MODERATOR
+  GUEST
+}
+
+enum WorkflowType {
+  APPROVAL
+  NOTIFICATION
+  PROCESS
+  SCHEDULED
+  MANUAL
+  AUTOMATED
+  INTEGRATION
+}
+
+enum WorkflowStatus {
+  DRAFT
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+  CANCELLED
+  ARCHIVED
+}
+
+enum AIServiceProvider {
+  OPENAI
+  ANTHROPIC
+  GOOGLE
+  AZURE
+  AWS
+  CUSTOM
+}
+
+enum TokenType {
+  ACCESS
+  REFRESH
+  PASSWORD_RESET
+  EMAIL_VERIFICATION
+  API_KEY
+}
+model RefreshToken {
+  id          String   @id @default(uuid())
+  token       String   @unique
+  userId      String
+  expiresAt   DateTime
+  isRevoked   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+model CodeAnalysis {
+  id          String    @id @default(uuid())
+  content     String
+  language    String
+  type        String
+  score       Float?
+  metrics     Metric[]
+  suggestions String[]
+  userId      String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("code_analysis")
+}
+
+model Metric {
+  id             String       @id @default(uuid())
+  name           String
+  value          Float
+  description    String?
+  type           String
+  codeAnalysisId String
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  codeAnalysis   CodeAnalysis @relation(fields: [codeAnalysisId], references: [id], onDelete: Cascade)
+
+  @@index([codeAnalysisId])
+  @@map("metrics")
+}
+model SearchIndex {
+  id         String   @id @default(uuid())
+  entityType String
+  entityId   String
+  title      String
+  content    String
+  tags       String[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([entityType, entityId])
+  @@map("search_index")
+}
+
+model SearchHistory {
+  id        String   @id @default(uuid())
+  query     String
+  userId    String
+  filters   Json?    @default("{}")
+  results   Json?    @default("{}")
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("search_history")
+}

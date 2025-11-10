@@ -1,0 +1,31 @@
+{
+  "workflow": "deploy_frontend",
+  "description": "Workflow para build e deploy de aplicações Next.js",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "tool": "build_nextjs",
+      "description": "Build da aplicação Next.js",
+      "params": {
+        "env": "production"
+      },
+      "timeout": 300000
+    },
+    {
+      "tool": "run_tests",
+      "description": "Executar testes automatizados",
+      "params": {},
+      "timeout": 180000
+    },
+    {
+      "tool": "deploy_vercel",
+      "description": "Fazer deploy na Vercel",
+      "params": {
+        "project": "rainer-frontend"
+      },
+      "timeout": 300000
+    }
+  ],
+  "contextLearning": true,
+  "notifyOnError": true
+}

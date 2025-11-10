@@ -1,0 +1,170 @@
+{
+  "template": {
+    "name": "frontend-nextjs",
+    "type": "frontend",
+    "version": "1.0.0",
+    "description": "Template para projetos frontend com Next.js, React e TypeScript enterprise-grade",
+    "technologies": [
+      "Next.js 15",
+      "React 19",
+      "TypeScript 5.x",
+      "Tailwind CSS 4.x",
+      "Radix UI",
+      "Framer Motion",
+      "React Hook Form",
+      "Zod"
+    ]
+  },
+  "entities": [
+    {
+      "name": "Next.js Frontend Template",
+      "entityType": "project_template",
+      "observations": [
+        "Template baseado no rainer-portfolio-frontend",
+        "Next.js 15 com App Router",
+        "React 19 com hooks avançados",
+        "TypeScript 100% type-safe",
+        "Tailwind CSS 4.x utility-first",
+        "PWA configurado para instalação",
+        "Design System com tokens centralizados",
+        "Error Boundary global",
+        "Loading states padronizados",
+        "Sistema de logging estruturado",
+        "Analytics e performance monitoring",
+        "Acessibilidade WCAG 2.1 AA",
+        "SEO otimizado com meta tags",
+        "Tema claro/escuro",
+        "Custom hooks enterprise"
+      ]
+    },
+    {
+      "name": "Frontend Architecture",
+      "entityType": "architecture_pattern",
+      "observations": [
+        "Component-based architecture",
+        "Custom hooks para lógica reutilizável",
+        "Context API para estado global",
+        "React Query para cache e sincronização",
+        "Error boundaries para tratamento de erros",
+        "Loading states centralizados",
+        "Design tokens para consistência",
+        "Type-safe environment variables",
+        "Modular CSS com Tailwind",
+        "Component composition patterns"
+      ]
+    },
+    {
+      "name": "UI/UX Components",
+      "entityType": "component_library",
+      "observations": [
+        "Radix UI para componentes acessíveis",
+        "Lucide Icons para iconografia",
+        "Framer Motion para animações",
+        "Componentes customizados tipados",
+        "Variants com TypeScript",
+        "Responsive design mobile-first",
+        "Dark/light theme support",
+        "Loading skeletons",
+        "Toast notifications",
+        "Modal e dialog components"
+      ]
+    },
+    {
+      "name": "Form Management",
+      "entityType": "form_system",
+      "observations": [
+        "React Hook Form para performance",
+        "Zod schemas para validação",
+        "Type-safe form handling",
+        "Error handling centralizado",
+        "Loading states durante submit",
+        "Form reset e cleanup",
+        "Custom validation rules",
+        "Accessible form components",
+        "Auto-save functionality",
+        "Progressive enhancement"
+      ]
+    },
+    {
+      "name": "Performance Optimization",
+      "entityType": "performance",
+      "observations": [
+        "Code splitting automático",
+        "Lazy loading de componentes",
+        "Image optimization com Next.js Image",
+        "Bundle size optimization",
+        "Core Web Vitals monitoring",
+        "Lighthouse score 95+",
+        "Service Worker para PWA",
+        "Caching strategies",
+        "Prefetching inteligente",
+        "Performance budgets"
+      ]
+    },
+    {
+      "name": "Accessibility Features",
+      "entityType": "accessibility",
+      "observations": [
+        "WCAG 2.1 AA compliance",
+        "Keyboard navigation",
+        "Screen reader support",
+        "Focus management",
+        "Color contrast compliance",
+        "ARIA labels e roles",
+        "Semantic HTML",
+        "Accessible animations",
+        "Skip links",
+        "Error announcements"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "Next.js Frontend Template",
+      "to": "Frontend Architecture",
+      "relationType": "implements"
+    },
+    { "from": "Next.js Frontend Template", "to": "UI/UX Components", "relationType": "includes" },
+    { "from": "Next.js Frontend Template", "to": "Form Management", "relationType": "includes" },
+    {
+      "from": "Next.js Frontend Template",
+      "to": "Performance Optimization",
+      "relationType": "implements"
+    },
+    {
+      "from": "Next.js Frontend Template",
+      "to": "Accessibility Features",
+      "relationType": "implements"
+    },
+    { "from": "Frontend Architecture", "to": "UI/UX Components", "relationType": "uses" },
+    { "from": "Form Management", "to": "UI/UX Components", "relationType": "uses" }
+  ],
+  "structure": {
+    "app": {
+      "layout.tsx": "Root layout com providers",
+      "page.tsx": "Home page",
+      "globals.css": "Global styles",
+      "not-found.tsx": "404 page",
+      "loading.tsx": "Loading UI"
+    },
+    "components": {
+      "ui": "Base UI components",
+      "layout": "Layout components",
+      "forms": "Form components",
+      "providers": "Context providers"
+    },
+    "hooks": {
+      "use-local-storage.ts": "Local storage hook",
+      "use-debounce.ts": "Debounce hook",
+      "use-api.ts": "API hook"
+    },
+    "lib": {
+      "utils.ts": "Utility functions",
+      "validations.ts": "Zod schemas",
+      "constants.ts": "App constants"
+    },
+    "types": {
+      "index.ts": "Type definitions"
+    }
+  }
+}

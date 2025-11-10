@@ -1,0 +1,73 @@
+{
+  "id": "filesystem-manager",
+  "name": "File System Manager MCP",
+  "description": "Módulo para gerenciamento avançado do sistema de arquivos",
+  "version": "1.0.0",
+  "filesystem": {
+    "rootPaths": [
+      "./",
+      "./projects",
+      "./storage",
+      "./public"
+    ],
+    "features": {
+      "fileOperations": {
+        "create": true,
+        "read": true,
+        "update": true,
+        "delete": true,
+        "move": true,
+        "copy": true,
+        "rename": true
+      },
+      "directoryOperations": {
+        "create": true,
+        "list": true,
+        "navigate": true,
+        "delete": true,
+        "watch": true
+      },
+      "search": {
+        "byName": true,
+        "byContent": true,
+        "byExtension": true,
+        "bySize": true,
+        "byDate": true,
+        "regex": true
+      },
+      "backup": {
+        "enabled": true,
+        "strategy": "incremental",
+        "retention": "30d",
+        "compression": true
+      }
+    },
+    "security": {
+      "allowedExtensions": [".ts", ".js", ".json", ".md", ".txt", ".yml", ".yaml"],
+      "blockedExtensions": [".exe", ".bat", ".cmd", ".scr"],
+      "maxFileSize": "100MB",
+      "scanForMalware": false
+    },
+    "watchers": {
+      "enabled": true,
+      "paths": ["./src", "./configs"],
+      "events": ["add", "change", "unlink"],
+      "debounce": 1000
+    }
+  },
+  "ui": {
+    "enabled": true,
+    "port": 3003,
+    "features": {
+      "fileExplorer": true,
+      "codeEditor": true,
+      "preview": true,
+      "search": true,
+      "backupManager": true
+    }
+  },
+  "logging": {
+    "level": "info",
+    "file": "./logs/filesystem-manager.log"
+  }
+}

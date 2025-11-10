@@ -1,0 +1,157 @@
+{
+  "entities": [
+    {
+      "name": "Rainer Teixeira",
+      "entityType": "developer",
+      "observations": [
+        "Desenvolvedor Full-Stack & DevOps Engineer com 5+ anos de experiência",
+        "Especialista em JavaScript/TypeScript, Node.js, React/Next.js",
+        "Experiência sólida em AWS, Docker, MongoDB, PostgreSQL",
+        "Portfólio principal: https://rainersoft.com.br",
+        "GitHub: https://github.com/rainer-teixeira",
+        "LinkedIn: https://linkedin.com/in/rainer-teixeira",
+        "Localização: Brasil (Rio de Janeiro)",
+        "Idiomas: Português (nativo)",
+        "Foco em desenvolvimento de aplicações enterprise-grade",
+        "Expertise em arquiteturas serverless e microserviços",
+        "Experiência com CI/CD, DevOps e infraestrutura como código",
+        "Conhecimento em metodologias ágeis e práticas de desenvolvimento",
+        "Interesse em inovação tecnológica e melhores práticas de código",
+        "Comprometido com qualidade de código e documentação técnica"
+      ]
+    },
+    {
+      "name": "JavaScript/TypeScript",
+      "entityType": "technology",
+      "observations": [
+        "Linguagens de programação principais",
+        "5+ anos de experiência profissional",
+        "TypeScript para type safety e melhor DX",
+        "Expertise em ES6+, async/await, Promises",
+        "Conhecimento em design patterns e arquiteturas",
+        "Experiência com frameworks modernos"
+      ]
+    },
+    {
+      "name": "Node.js",
+      "entityType": "technology",
+      "observations": [
+        "Runtime JavaScript para backend",
+        "4+ anos de experiência",
+        "Expertise em NestJS framework",
+        "Conhecimento em Express.js, Fastify",
+        "Experiência com microserviços e APIs RESTful",
+        "Conhecimento em performance e otimização"
+      ]
+    },
+    {
+      "name": "React/Next.js",
+      "entityType": "technology",
+      "observations": [
+        "Framework principal para frontend",
+        "4+ anos de experiência",
+        "Expertise em Next.js 13+ com App Router",
+        "Conhecimento em React 18+ com hooks avançados",
+        "Experiência com SSR, SSG, ISR",
+        "Conhecimento em performance e Core Web Vitals"
+      ]
+    },
+    {
+      "name": "AWS",
+      "entityType": "cloud_platform",
+      "observations": [
+        "Plataforma cloud principal",
+        "3+ anos de experiência",
+        "Serviços: Lambda, DynamoDB, Cognito, S3, CloudFront",
+        "Conhecimento em SAM (Serverless Application Model)",
+        "Experiência com deployment serverless",
+        "Conhecimento em IAM, VPC, CloudWatch"
+      ]
+    },
+    {
+      "name": "Docker",
+      "entityType": "technology",
+      "observations": [
+        "Containerização e orquestração",
+        "3+ anos de experiência",
+        "Expertise em Docker Compose para desenvolvimento",
+        "Conhecimento em multi-stage builds",
+        "Experiência com containerização de aplicações Node.js",
+        "Conhecimento em best practices de segurança"
+      ]
+    },
+    {
+      "name": "MongoDB",
+      "entityType": "database",
+      "observations": [
+        "Banco de dados NoSQL principal",
+        "4+ anos de experiência",
+        "Expertise em Mongoose ODM",
+        "Conhecimento em Prisma ORM",
+        "Experiência com agregações e índices",
+        "Conhecimento em performance e otimização"
+      ]
+    },
+    {
+      "name": "PostgreSQL",
+      "entityType": "database",
+      "observations": [
+        "Banco de dados SQL",
+        "3+ anos de experiência",
+        "Conhecimento em queries complexas",
+        "Experiência com Prisma ORM",
+        "Conhecimento em índices e performance",
+        "Experiência com migrations e schema design"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "Rainer Teixeira",
+      "to": "JavaScript/TypeScript",
+      "relationType": "specializes_in"
+    },
+    {
+      "from": "Rainer Teixeira",
+      "to": "Node.js",
+      "relationType": "specializes_in"
+    },
+    {
+      "from": "Rainer Teixeira",
+      "to": "React/Next.js",
+      "relationType": "specializes_in"
+    },
+    {
+      "from": "Rainer Teixeira",
+      "to": "AWS",
+      "relationType": "specializes_in"
+    },
+    {
+      "from": "Rainer Teixeira",
+      "to": "Docker",
+      "relationType": "specializes_in"
+    },
+    {
+      "from": "Rainer Teixeira",
+      "to": "MongoDB",
+      "relationType": "specializes_in"
+    },
+    {
+      "from": "Rainer Teixeira",
+      "to": "PostgreSQL",
+      "relationType": "specializes_in"
+    },
+    {
+      "from": "Node.js",
+      "to": "JavaScript/TypeScript",
+      "relationType": "built_with"
+    },
+    {
+      "from": "React/Next.js",
+      "to": "JavaScript/TypeScript",
+      "relationType": "built_with"
+    },
+    { "from": "MongoDB", "to": "Prisma", "relationType": "used_with" },
+    { "from": "PostgreSQL", "to": "Prisma", "relationType": "used_with" }
+  ]
+}

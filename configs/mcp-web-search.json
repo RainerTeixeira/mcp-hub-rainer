@@ -1,0 +1,94 @@
+{
+  "id": "web-search",
+  "name": "Web Search MCP",
+  "description": "Módulo para busca e processamento de informações na web",
+  "version": "1.0.0",
+  "search": {
+    "providers": [
+      {
+        "name": "duckduckgo",
+        "enabled": true,
+        "type": "scraper",
+        "endpoint": "https://html.duckduckgo.com/html/",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+        "rateLimit": 30,
+        "rateLimitInterval": "1m",
+        "timeout": 15000,
+        "retryAttempts": 3
+      },
+      {
+        "name": "searx",
+        "enabled": true,
+        "type": "scraper",
+        "endpoint": "https://searx.be/search",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+        "rateLimit": 20,
+        "rateLimitInterval": "1m",
+        "timeout": 10000,
+        "retryAttempts": 2
+      },
+      {
+        "name": "brave",
+        "enabled": true,
+        "type": "scraper",
+        "endpoint": "https://search.brave.com/search",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+        "rateLimit": 15,
+        "rateLimitInterval": "1m",
+        "timeout": 10000
+      }
+    ],
+    "defaultProvider": "duckduckgo",
+    "timeout": 20000,
+    "maxResults": 20,
+    "safeSearch": true,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+  },
+  "cache": {
+    "enabled": true,
+    "strategy": "memory-first",
+    "ttl": 86400,
+    "storage": "redis",
+    "redis": {
+      "host": "localhost",
+      "port": 6379,
+      "password": "${REDIS_PASSWORD}",
+      "db": 0
+    }
+  },
+  "processing": {
+    "extractContent": true,
+    "summarize": true,
+    "extractKeywords": true,
+    "detectLanguage": true,
+    "maxContentLength": 100000
+  },
+  "logging": {
+    "level": "info",
+    "file": "./logs/web-search.log"
+  },
+  "security": {
+    "allowedDomains": ["*"],
+    "blockedDomains": [],
+    "maxDepth": 3,
+    "maxRequestsPerMinute": 60
+  },
+  "beastMode": {
+    "enabled": true,
+    "version": "4.1",
+    "features": {
+      "recursiveFetch": true,
+      "contentAnalysis": true,
+      "linkExtraction": true,
+      "dependencyValidation": false,
+      "fallbackToScraping": true,
+      "rotateUserAgents": true,
+      "useProxies": false
+    },
+    "validation": {
+      "requireSources": true,
+      "minSources": 1,
+      "crossReference": false
+    }
+  }
+}

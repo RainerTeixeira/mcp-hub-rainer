@@ -1,0 +1,81 @@
+{
+  "id": "project-manager",
+  "name": "Project Manager MCP",
+  "description": "Módulo para gerenciamento completo de projetos",
+  "version": "1.0.0",
+  "projects": {
+    "rootPath": "./projects",
+    "templates": {
+      "backend-nestjs": {
+        "name": "Backend NestJS",
+        "description": "Template para APIs NestJS",
+        "templatePath": "./templates/backend-nestjs.json",
+        "enabled": true
+      },
+      "frontend-nextjs": {
+        "name": "Frontend Next.js",
+        "description": "Template para aplicações Next.js",
+        "templatePath": "./templates/frontend-nextjs.json",
+        "enabled": true
+      },
+      "fullstack": {
+        "name": "Fullstack App",
+        "description": "Template completo frontend + backend",
+        "templatePath": "./templates/fullstack.json",
+        "enabled": false
+      }
+    },
+    "features": {
+      "create": true,
+      "clone": true,
+      "backup": true,
+      "restore": true,
+      "migrate": true,
+      "deploy": true,
+      "monitor": true,
+      "analyze": true
+    },
+    "automation": {
+      "autoSetup": true,
+      "dependencyInstall": true,
+      "environmentSetup": true,
+      "gitInit": true,
+      "readmeGeneration": true
+    }
+  },
+  "deployment": {
+    "providers": {
+      "vercel": {
+        "enabled": true,
+        "token": "${VERCEL_TOKEN}",
+        "teamId": "${VERCEL_TEAM_ID}"
+      },
+      "netlify": {
+        "enabled": true,
+        "token": "${NETLIFY_TOKEN}",
+        "siteId": "${NETLIFY_SITE_ID}"
+      },
+      "aws": {
+        "enabled": false,
+        "accessKeyId": "${AWS_ACCESS_KEY_ID}",
+        "secretAccessKey": "${AWS_SECRET_ACCESS_KEY}",
+        "region": "us-east-1"
+      }
+    }
+  },
+  "ui": {
+    "enabled": true,
+    "port": 3005,
+    "features": {
+      "projectDashboard": true,
+      "templateGallery": true,
+      "deploymentStatus": true,
+      "projectAnalytics": true,
+      "taskManager": true
+    }
+  },
+  "logging": {
+    "level": "info",
+    "file": "./logs/project-manager.log"
+  }
+}

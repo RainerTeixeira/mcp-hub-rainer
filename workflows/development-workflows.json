@@ -1,0 +1,154 @@
+{
+  "entities": [
+    {
+      "name": "Git Workflow",
+      "entityType": "development_workflow",
+      "observations": [
+        "Git Flow com branches organizados",
+        "main branch para produção",
+        "develop branch para desenvolvimento",
+        "feature branches para novas funcionalidades",
+        "release branches para preparação de releases",
+        "hotfix branches para correções urgentes",
+        "Conventional Commits para mensagens padronizadas",
+        "Branch protection rules no GitHub",
+        "Pull Request reviews obrigatórios",
+        "Squash and merge para manter histórico limpo",
+        "Semantic versioning (SemVer)",
+        "Changelog automático com conventional-changelog"
+      ]
+    },
+    {
+      "name": "Code Review Process",
+      "entityType": "quality_workflow",
+      "observations": [
+        "Code review obrigatório antes do merge",
+        "Mínimo 2 approvals para PRs importantes",
+        "Checklist de review padronizado",
+        "Testes automáticos executados antes do review",
+        "Lint checks obrigatórios",
+        "Type checking sem erros",
+        "Coverage reports verificados",
+        "Performance impact assessment",
+        "Security review para mudanças sensíveis",
+        "Documentation updates verificadas",
+        "Accessibility checks para mudanças de UI"
+      ]
+    },
+    {
+      "name": "Testing Strategy",
+      "entityType": "quality_workflow",
+      "observations": [
+        "Testes unitários para lógica de negócio",
+        "Testes de integração para APIs",
+        "Testes end-to-end para fluxos críticos",
+        "Testes de performance para otimização",
+        "Testes de acessibilidade automatizados",
+        "Coverage mínimo de 80%",
+        "Mutation testing para qualidade dos testes",
+        "Visual regression testing para UI",
+        "Load testing para APIs",
+        "Security testing com Snyk",
+        "Testes em múltiplos browsers e dispositivos"
+      ]
+    },
+    {
+      "name": "CI/CD Pipeline",
+      "entityType": "automation_workflow",
+      "observations": [
+        "GitHub Actions para automação",
+        "Build automático em cada push",
+        "Testes executados em paralelo",
+        "Lint e format checks",
+        "Type checking com TypeScript",
+        "Security scanning",
+        "Build artifacts gerados",
+        "Deploy automático para staging",
+        "Deploy manual para produção",
+        "Rollback automático em caso de falha",
+        "Notifications para stakeholders"
+      ]
+    },
+    {
+      "name": "Deployment Strategy",
+      "entityType": "deployment_workflow",
+      "observations": [
+        "Blue-Green deployment para zero downtime",
+        "Feature flags para releases graduais",
+        "Health checks antes do deploy",
+        "Database migrations automáticas",
+        "Backup automático antes de mudanças",
+        "Monitoring pós-deploy",
+        "Rollback strategy definida",
+        "Environment variables seguras",
+        "Secrets management com AWS Secrets Manager",
+        "Infrastructure as Code com Terraform/SAM"
+      ]
+    },
+    {
+      "name": "Monitoring & Observability",
+      "entityType": "monitoring_workflow",
+      "observations": [
+        "Application Performance Monitoring (APM)",
+        "Error tracking com Sentry",
+        "Log aggregation centralizada",
+        "Metrics de negócio e técnicos",
+        "Alertas automáticos para problemas",
+        "Dashboard em tempo real",
+        "Uptime monitoring",
+        "User experience monitoring",
+        "Database performance monitoring",
+        "Security event monitoring",
+        "Cost monitoring para AWS"
+      ]
+    },
+    {
+      "name": "Documentation Workflow",
+      "entityType": "documentation_workflow",
+      "observations": [
+        "Documentation as Code",
+        "README.md sempre atualizado",
+        "API documentation com Swagger",
+        "Architecture Decision Records (ADRs)",
+        "Runbooks para operações",
+        "Onboarding guides para novos desenvolvedores",
+        "Troubleshooting guides",
+        "Performance optimization guides",
+        "Security best practices documentation",
+        "Deployment procedures documentados",
+        "Code comments e JSDoc inline"
+      ]
+    },
+    {
+      "name": "Security Workflow",
+      "entityType": "security_workflow",
+      "observations": [
+        "Security scanning em cada build",
+        "Dependency vulnerability scanning",
+        "Code security analysis com SonarQube",
+        "Secrets scanning em repositórios",
+        "Infrastructure security reviews",
+        "Penetration testing periódico",
+        "Security training para desenvolvedores",
+        "Incident response procedures",
+        "Security audit logs",
+        "Compliance checks automatizados",
+        "Zero-trust security model"
+      ]
+    }
+  ],
+  "relations": [
+    { "from": "Git Workflow", "to": "Code Review Process", "relationType": "triggers" },
+    { "from": "Code Review Process", "to": "CI/CD Pipeline", "relationType": "triggers" },
+    { "from": "Testing Strategy", "to": "CI/CD Pipeline", "relationType": "part_of" },
+    { "from": "CI/CD Pipeline", "to": "Deployment Strategy", "relationType": "enables" },
+    {
+      "from": "Deployment Strategy",
+      "to": "Monitoring & Observability",
+      "relationType": "enables"
+    },
+    { "from": "Documentation Workflow", "to": "Git Workflow", "relationType": "integrated_with" },
+    { "from": "Security Workflow", "to": "CI/CD Pipeline", "relationType": "part_of" },
+    { "from": "Monitoring & Observability", "to": "Security Workflow", "relationType": "supports" }
+  ]
+}

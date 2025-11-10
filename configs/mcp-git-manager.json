@@ -1,0 +1,68 @@
+{
+  "id": "git-manager",
+  "name": "Git Manager MCP",
+  "description": "Módulo para gerenciamento avançado de repositórios Git",
+  "version": "1.0.0",
+  "git": {
+    "repositories": {
+      "local": "./repos",
+      "remote": {
+        "github": {
+          "enabled": true,
+          "token": "${GITHUB_TOKEN}",
+          "apiUrl": "https://api.github.com"
+        },
+        "gitlab": {
+          "enabled": true,
+          "token": "${GITLAB_TOKEN}",
+          "apiUrl": "https://gitlab.com/api/v4"
+        },
+        "bitbucket": {
+          "enabled": false,
+          "token": "${BITBUCKET_TOKEN}",
+          "apiUrl": "https://api.bitbucket.org/2.0"
+        }
+      }
+    },
+    "features": {
+      "clone": true,
+      "pull": true,
+      "push": true,
+      "branchManagement": true,
+      "commitAnalysis": true,
+      "diffViewer": true,
+      "mergeConflicts": true,
+      "history": true,
+      "blame": true,
+      "tags": true,
+      "hooks": true
+    },
+    "automation": {
+      "autoSync": true,
+      "backupBeforeMerge": true,
+      "conflictResolution": "manual",
+      "commitMessageTemplate": "feat: {type} - {description}",
+      "branchNaming": "feature/{issue}-{description}"
+    }
+  },
+  "ui": {
+    "enabled": true,
+    "port": 3002,
+    "features": {
+      "repositoryBrowser": true,
+      "commitGraph": true,
+      "fileDiff": true,
+      "branchVisualization": true,
+      "pullRequestManager": true
+    }
+  },
+  "security": {
+    "sshKeyPath": "~/.ssh/id_rsa",
+    "gpgSigning": false,
+    "commitVerification": true
+  },
+  "logging": {
+    "level": "info",
+    "file": "./logs/git-manager.log"
+  }
+}

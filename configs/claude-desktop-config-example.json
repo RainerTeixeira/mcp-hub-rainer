@@ -1,0 +1,48 @@
+{
+  "mcpServers": {
+    "mcp-hub": {
+      "command": "node",
+      "args": ["C:\\Desenvolvimento\\MCPs\\dist\\server.js"],
+      "env": {
+        "NODE_ENV": "production",
+        "MCP_CONFIG_PATH": "C:\\Desenvolvimento\\MCPs\\configs\\mcp-config.json"
+      }
+    },
+    "database-viewer": {
+      "command": "node",
+      "args": ["C:\\Desenvolvimento\\MCPs\\dist\\src\\modules\\search\\search.service.js"],
+      "env": {
+        "DB_CONFIG": "C:\\Desenvolvimento\\MCPs\\configs\\mcp-db-viewer.json"
+      }
+    },
+    "web-search": {
+      "command": "node",
+      "args": ["C:\\Desenvolvimento\\MCPs\\dist\\src\\modules\\search\\search.service.js"],
+      "env": {
+        "SEARCH_CONFIG": "C:\\Desenvolvimento\\MCPs\\configs\\mcp-web-search.json"
+      }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"],
+      "memory": {
+        "enabled": true,
+        "persist": true,
+        "persistencePath": "C:\\Desenvolvimento\\MCPs\\memory",
+        "maxMemories": 1000,
+        "autoSaveInterval": 30000,
+        "contextWindowSize": 20,
+        "embeddingModel": "all-MiniLM-L6-v2"
+      },
+      "server": {
+        "host": "localhost",
+        "port": 2500,
+        "logLevel": "info"
+      },
+      "browser": {
+        "headless": true,
+        "timeout": 30000
+      }
+    }
+  }
+}

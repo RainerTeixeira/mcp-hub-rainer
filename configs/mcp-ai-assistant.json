@@ -1,0 +1,77 @@
+{
+  "id": "ai-assistant",
+  "name": "AI Assistant MCP",
+  "description": "Módulo de assistente de IA com múltiplos provedores",
+  "version": "1.0.0",
+  "ai": {
+    "providers": {
+      "openai": {
+        "enabled": true,
+        "apiKey": "${OPENAI_API_KEY}",
+        "model": "gpt-4",
+        "maxTokens": 4096,
+        "temperature": 0.7
+      },
+      "anthropic": {
+        "enabled": true,
+        "apiKey": "${ANTHROPIC_API_KEY}",
+        "model": "claude-3-5-sonnet-20241022",
+        "maxTokens": 4096,
+        "temperature": 0.7
+      },
+      "google": {
+        "enabled": false,
+        "apiKey": "${GOOGLE_API_KEY}",
+        "model": "gemini-pro",
+        "maxTokens": 2048
+      },
+      "local": {
+        "enabled": true,
+        "model": "llama-2-7b",
+        "endpoint": "http://localhost:11434",
+        "maxTokens": 2048
+      }
+    },
+    "features": {
+      "codeGeneration": true,
+      "codeReview": true,
+      "documentation": true,
+      "testing": true,
+      "refactoring": true,
+      "debugging": true,
+      "explanation": true,
+      "translation": true,
+      "summarization": true
+    },
+    "context": {
+      "maxHistory": 50,
+      "includeFileContext": true,
+      "includeProjectContext": true,
+      "memoryEnabled": true
+    },
+    "prompts": {
+      "templates": {
+        "codeReview": "Analise este código e forneça sugestões de melhoria:",
+        "refactor": "Refatore este código para melhorar sua qualidade:",
+        "explain": "Explique como este código funciona:",
+        "test": "Gere testes unitários para este código:",
+        "document": "Gere documentação para este código:"
+      }
+    }
+  },
+  "ui": {
+    "enabled": true,
+    "port": 3004,
+    "features": {
+      "chatInterface": true,
+      "codeEditor": true,
+      "promptLibrary": true,
+      "conversationHistory": true,
+      "modelSwitcher": true
+    }
+  },
+  "logging": {
+    "level": "info",
+    "file": "./logs/ai-assistant.log"
+  }
+}

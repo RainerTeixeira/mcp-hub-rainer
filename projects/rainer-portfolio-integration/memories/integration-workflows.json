@@ -1,0 +1,180 @@
+{
+  "id": "integration-workflows",
+  "type": "workflow",
+  "content": "Fluxos de trabalho e integrações entre frontend e backend",
+  "createdAt": "2025-10-20T16:30:00.000Z",
+  "lastModified": "2025-10-20T16:30:00.000Z",
+  "tags": ["workflows", "api", "authentication", "data-flow", "deployment"],
+  "workflows": {
+    "authentication": {
+      "userLogin": {
+        "steps": [
+          "1. Frontend: Usuário insere credenciais no formulário",
+          "2. Frontend: Validação com React Hook Form + Zod",
+          "3. Frontend: POST /auth/login para backend",
+          "4. Backend: Valida credenciais via AWS Cognito",
+          "5. Backend: Retorna JWT tokens (access + refresh)",
+          "6. Frontend: Armazena tokens no localStorage",
+          "7. Frontend: Atualiza estado de autenticação",
+          "8. Frontend: Redireciona para dashboard"
+        ],
+        "errorHandling": [
+          "Credenciais inválidas → Mensagem de erro",
+          "Network error → Retry automático",
+          "Token expirado → Refresh automático"
+        ]
+      },
+      "apiAuthorization": {
+        "steps": [
+          "1. Frontend: Adiciona Authorization header com JWT",
+          "2. Backend: Middleware valida JWT token",
+          "3. Backend: Verifica permissões do usuário",
+          "4. Backend: Processa requisição se autorizado",
+          "5. Backend: Retorna dados ou erro 401/403"
+        ]
+      }
+    },
+    "blogManagement": {
+      "createPost": {
+        "steps": [
+          "1. Frontend: Usuário escreve post no editor TipTap",
+          "2. Frontend: Autosave via useAutosave hook",
+          "3. Frontend: Upload de imagens via Cloudinary",
+          "4. Frontend: POST /posts com dados do post",
+          "5. Backend: Valida dados com Zod schemas",
+          "6. Backend: Salva no banco (MongoDB/DynamoDB)",
+          "7. Backend: Retorna post criado com ID",
+          "8. Frontend: Atualiza cache do React Query",
+          "9. Frontend: Redireciona para visualização"
+        ]
+      },
+      "publishPost": {
+        "steps": [
+          "1. Frontend: Usuário clica 'Publicar'",
+          "2. Frontend: PATCH /posts/:id/publish",
+          "3. Backend: Atualiza status para PUBLISHED",
+          "4. Backend: Define publishedAt timestamp",
+          "5. Frontend: Atualiza UI com novo status",
+          "6. Frontend: Notifica sucesso via toast"
+        ]
+      }
+    },
+    "dataSynchronization": {
+      "realTimeUpdates": {
+        "steps": [
+          "1. Frontend: React Query gerencia cache local",
+          "2. Frontend: Polling automático para dados atualizados",
+          "3. Backend: Retorna dados com timestamps",
+          "4. Frontend: Compara timestamps para detectar mudanças",
+          "5. Frontend: Atualiza cache se necessário",
+          "6. Frontend: Re-renderiza componentes afetados"
+        ]
+      },
+      "optimisticUpdates": {
+        "steps": [
+          "1. Frontend: Atualiza UI imediatamente (otimistic)",
+          "2. Frontend: Envia requisição para backend",
+          "3. Backend: Processa e retorna resultado",
+          "4. Frontend: Confirma ou reverte mudança",
+          "5. Frontend: Atualiza cache com dados reais"
+        ]
+      }
+    },
+    "fileUpload": {
+      "imageUpload": {
+        "steps": [
+          "1. Frontend: Usuário seleciona imagem",
+          "2. Frontend: Valida tipo e tamanho",
+          "3. Frontend: Compressa imagem se necessário",
+          "4. Frontend: Upload direto para Cloudinary",
+          "5. Cloudinary: Retorna URL da imagem",
+          "6. Frontend: Insere URL no editor TipTap",
+          "7. Frontend: Salva post com referência da imagem"
+        ]
+      }
+    },
+    "deployment": {
+      "frontendDeploy": {
+        "steps": [
+          "1. GitHub: Push para branch main",
+          "2. Vercel: Detecta mudanças automaticamente",
+          "3. Vercel: Build com Next.js 15",
+          "4. Vercel: Deploy para CDN global",
+          "5. Vercel: Notifica sucesso/erro",
+          "6. Vercel: Analytics e performance tracking"
+        ]
+      },
+      "backendDeploy": {
+        "steps": [
+          "1. GitHub: Push para branch main",
+          "2. GitHub Actions: Trigger workflow",
+          "3. AWS SAM: Build da aplicação",
+          "4. AWS SAM: Deploy para Lambda",
+          "5. CloudFormation: Cria/atualiza recursos",
+          "6. CloudWatch: Monitora deployment"
+        ]
+      }
+    }
+  },
+  "apiEndpoints": {
+    "authentication": [
+      "POST /auth/register - Registrar usuário",
+      "POST /auth/login - Login",
+      "POST /auth/refresh - Renovar token",
+      "POST /auth/logout - Logout"
+    ],
+    "posts": [
+      "GET /posts - Listar posts",
+      "POST /posts - Criar post",
+      "GET /posts/:id - Buscar post",
+      "PUT /posts/:id - Atualizar post",
+      "DELETE /posts/:id - Deletar post",
+      "PATCH /posts/:id/publish - Publicar post"
+    ],
+    "users": [
+      "GET /users - Listar usuários",
+      "GET /users/:id - Buscar usuário",
+      "PUT /users/:id - Atualizar usuário"
+    ],
+    "comments": [
+      "GET /comments/post/:postId - Comentários do post",
+      "POST /comments - Criar comentário",
+      "PUT /comments/:id - Atualizar comentário",
+      "DELETE /comments/:id - Deletar comentário"
+    ],
+    "interactions": [
+      "POST /likes - Curtir post",
+      "DELETE /likes/:userId/:postId - Descurtir",
+      "POST /bookmarks - Salvar post",
+      "DELETE /bookmarks/:id - Remover bookmark"
+    ]
+  },
+  "errorHandling": {
+    "frontend": [
+      "Error Boundary global para captura de erros",
+      "Toast notifications para feedback",
+      "Retry automático em falhas de rede",
+      "Fallback UI para estados de erro"
+    ],
+    "backend": [
+      "Exception filters globais",
+      "Logging estruturado com Pino",
+      "Validação Zod em todos os inputs",
+      "Error responses padronizadas"
+    ]
+  },
+  "performance": {
+    "frontend": [
+      "React Query para cache inteligente",
+      "Lazy loading de componentes",
+      "Image optimization com Next.js",
+      "Code splitting automático"
+    ],
+    "backend": [
+      "Connection pooling no banco",
+      "Caching de queries frequentes",
+      "Compressão de responses",
+      "Rate limiting"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "git-manager-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server for Git operations and repository management",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "dotenv": "^16.4.5",
+    "simple-git": "^3.22.0"
+  },
+  "author": "Rainer",
+  "license": "MIT"
+}
+

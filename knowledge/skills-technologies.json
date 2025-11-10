@@ -1,0 +1,182 @@
+{
+  "entities": [
+    {
+      "name": "Frontend Technologies",
+      "entityType": "technology_stack",
+      "observations": [
+        "React 19 com hooks avançados",
+        "Next.js 15 com App Router",
+        "TypeScript 5.x strict mode",
+        "Tailwind CSS 4.x utility-first",
+        "Radix UI para componentes acessíveis",
+        "Framer Motion para animações",
+        "React Hook Form para formulários",
+        "Zod para validação de schemas",
+        "React Query para cache e sincronização",
+        "PWA superset para aplicações web nativas"
+      ]
+    },
+    {
+      "name": "Backend Technologies",
+      "entityType": "technology_stack",
+      "observations": [
+        "Node.js 20+ para runtime",
+        "NestJS 11 framework modular",
+        "Fastify 4 para alta performance",
+        "TypeScript 5.5 para type safety",
+        "Prisma 6+ ORM moderno",
+        "JWT para autenticação",
+        "Zod para validação de dados",
+        "Pino para logging estruturado",
+        "Jest para testes automatizados",
+        "Docker para containerização"
+      ]
+    },
+    {
+      "name": "Database Technologies",
+      "entityType": "technology_stack",
+      "observations": [
+        "MongoDB 7+ NoSQL flexível",
+        "DynamoDB AWS serverless NoSQL",
+        "PostgreSQL 15+ SQL robusto",
+        "Prisma ORM para type safety",
+        "Mongoose ODM para MongoDB",
+        "Redis para cache em memória",
+        "MongoDB Compass para administração",
+        "DynamoDB Admin para AWS",
+        "Índices otimizados para performance",
+        "Migrations automáticas com Prisma"
+      ]
+    },
+    {
+      "name": "Cloud & DevOps",
+      "entityType": "technology_stack",
+      "observations": [
+        "AWS Lambda para serverless",
+        "AWS DynamoDB para dados",
+        "AWS Cognito para autenticação",
+        "AWS S3 para storage",
+        "AWS CloudFront para CDN",
+        "AWS SAM para Infrastructure as Code",
+        "Vercel para deploy frontend",
+        "Docker & Docker Compose",
+        "GitHub Actions para CI/CD",
+        "CloudWatch para monitoramento"
+      ]
+    },
+    {
+      "name": "Development Tools",
+      "entityType": "technology_stack",
+      "observations": [
+        "VS Code com extensões otimizadas",
+        "Git para controle de versão",
+        "ESLint + Prettier para qualidade",
+        "SonarQube para análise estática",
+        "Jest para testes unitários",
+        "Cypress para testes e2e",
+        "Lighthouse para performance",
+        "Chrome DevTools para debugging",
+        "Postman para API testing",
+        "Docker Desktop para containers"
+      ]
+    },
+    {
+      "name": "Testing & Quality",
+      "entityType": "technology_stack",
+      "observations": [
+        "Jest para testes unitários e integração",
+        "Cypress para testes end-to-end",
+        "React Testing Library para componentes",
+        "Supertest para testes de API",
+        "SonarQube para análise de código",
+        "Lighthouse para auditoria web",
+        "Coverage reports detalhados",
+        "Mutation testing com Stryker",
+        "Performance testing com k6",
+        "Security testing com Snyk"
+      ]
+    },
+    {
+      "name": "Architecture Patterns",
+      "entityType": "knowledge_area",
+      "observations": [
+        "Clean Architecture para separação de responsabilidades",
+        "Domain-Driven Design (DDD)",
+        "Microservices para escalabilidade",
+        "Event-Driven Architecture",
+        "CQRS para separação de comandos e queries",
+        "Repository Pattern para abstração de dados",
+        "Dependency Injection para modularidade",
+        "Observer Pattern para reatividade",
+        "Factory Pattern para criação de objetos",
+        "Singleton Pattern para recursos únicos"
+      ]
+    },
+    {
+      "name": "Performance Optimization",
+      "entityType": "knowledge_area",
+      "observations": [
+        "Core Web Vitals otimização",
+        "Lazy loading e code splitting",
+        "Image optimization com Next.js",
+        "Bundle size optimization",
+        "Database query optimization",
+        "Caching strategies (Redis, CDN)",
+        "Memory leak prevention",
+        "API response optimization",
+        "Frontend performance monitoring",
+        "Backend performance profiling"
+      ]
+    },
+    {
+      "name": "Security Best Practices",
+      "entityType": "knowledge_area",
+      "observations": [
+        "Authentication e Authorization",
+        "JWT token management",
+        "Input validation e sanitization",
+        "CORS configuration",
+        "Security headers (Helmet.js)",
+        "SQL injection prevention",
+        "XSS protection",
+        "CSRF protection",
+        "Rate limiting e throttling",
+        "Secrets management"
+      ]
+    },
+    {
+      "name": "Agile Methodologies",
+      "entityType": "knowledge_area",
+      "observations": [
+        "Scrum framework implementation",
+        "Kanban para fluxo contínuo",
+        "Sprint planning e retrospectives",
+        "User stories e acceptance criteria",
+        "Continuous Integration/Deployment",
+        "Code review practices",
+        "Technical debt management",
+        "Documentation as code",
+        "Collaborative development",
+        "Quality assurance processes"
+      ]
+    }
+  ],
+  "relations": [
+    { "from": "Frontend Technologies", "to": "React", "relationType": "includes" },
+    { "from": "Frontend Technologies", "to": "Next.js", "relationType": "includes" },
+    { "from": "Frontend Technologies", "to": "TypeScript", "relationType": "includes" },
+    { "from": "Backend Technologies", "to": "Node.js", "relationType": "includes" },
+    { "from": "Backend Technologies", "to": "NestJS", "relationType": "includes" },
+    { "from": "Backend Technologies", "to": "Prisma", "relationType": "includes" },
+    { "from": "Database Technologies", "to": "MongoDB", "relationType": "includes" },
+    { "from": "Database Technologies", "to": "DynamoDB", "relationType": "includes" },
+    { "from": "Database Technologies", "to": "PostgreSQL", "relationType": "includes" },
+    { "from": "Cloud & DevOps", "to": "AWS", "relationType": "includes" },
+    { "from": "Cloud & DevOps", "to": "Docker", "relationType": "includes" },
+    { "from": "Development Tools", "to": "VS Code", "relationType": "includes" },
+    { "from": "Development Tools", "to": "Git", "relationType": "includes" },
+    { "from": "Testing & Quality", "to": "Jest", "relationType": "includes" },
+    { "from": "Testing & Quality", "to": "Cypress", "relationType": "includes" },
+    { "from": "Testing & Quality", "to": "SonarQube", "relationType": "includes" }
+  ]
+}

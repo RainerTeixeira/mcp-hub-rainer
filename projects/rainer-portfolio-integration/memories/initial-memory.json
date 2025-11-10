@@ -1,0 +1,188 @@
+{
+  "id": "integration-complete-knowledge",
+  "type": "system",
+  "content": "Conhecimento completo da integração entre rainer-portfolio-frontend e rainer-portfolio-backend",
+  "createdAt": "2025-10-20T16:30:00.000Z",
+  "lastModified": "2025-10-20T16:30:00.000Z",
+  "tags": [
+    "integration",
+    "fullstack",
+    "portfolio",
+    "enterprise",
+    "production-ready",
+    "aws",
+    "vercel"
+  ],
+  "entities": [
+    {
+      "name": "rainer-portfolio-integration",
+      "entityType": "system",
+      "observations": [
+        "Sistema full-stack completo integrando frontend Next.js e backend NestJS",
+        "Portfolio profissional enterprise-grade com qualidade Fortune 500",
+        "Arquitetura serverless: Frontend (Vercel) + Backend (AWS Lambda)",
+        "Autenticação integrada via AWS Cognito + JWT",
+        "API REST completa com 65 endpoints documentados",
+        "Dashboard administrativo com editor TipTap integrado",
+        "Sistema de blog dinâmico com comentários e interações",
+        "PWA Universal instalável em todos os dispositivos",
+        "Deploy automatizado e monitoramento completo"
+      ]
+    },
+    {
+      "name": "Frontend_Backend_Communication",
+      "entityType": "integration",
+      "observations": [
+        "Comunicação via REST API com autenticação JWT",
+        "Frontend consome 65 endpoints do backend",
+        "React Query para cache e sincronização de dados",
+        "Upload de imagens via Cloudinary integrado",
+        "Sistema de autenticação AWS Cognito compartilhado",
+        "Error handling centralizado entre frontend e backend",
+        "Logging estruturado em ambos os projetos",
+        "Analytics tracking integrado"
+      ]
+    },
+    {
+      "name": "Authentication_Flow",
+      "entityType": "security",
+      "observations": [
+        "AWS Cognito User Pool para gerenciamento de usuários",
+        "JWT tokens para autorização de API",
+        "Login/logout sincronizado entre frontend e backend",
+        "Refresh tokens para renovação automática",
+        "Roles e permissões (ADMIN, EDITOR, AUTHOR, SUBSCRIBER)",
+        "Proteção de rotas no frontend",
+        "Middleware de autenticação no backend",
+        "Validação de tokens em todas as requisições"
+      ]
+    },
+    {
+      "name": "Data_Flow",
+      "entityType": "architecture",
+      "observations": [
+        "Frontend → Backend API → Database (MongoDB/DynamoDB)",
+        "Real-time updates via React Query",
+        "Optimistic updates para melhor UX",
+        "Cache inteligente para performance",
+        "Sincronização automática de dados",
+        "Error boundaries para tratamento de falhas",
+        "Loading states padronizados",
+        "Retry automático em falhas de rede"
+      ]
+    },
+    {
+      "name": "Blog_System",
+      "entityType": "feature",
+      "observations": [
+        "Editor TipTap integrado no dashboard",
+        "Posts dinâmicos com rich text (JSON)",
+        "Sistema de categorias hierárquicas",
+        "Comentários com threads e moderação",
+        "Likes e bookmarks integrados",
+        "Busca e filtros avançados",
+        "SEO otimizado com meta tags",
+        "Compartilhamento social integrado"
+      ]
+    },
+    {
+      "name": "Dashboard_Integration",
+      "entityType": "admin",
+      "observations": [
+        "Painel administrativo completo",
+        "CRUD de posts com editor TipTap",
+        "Upload de imagens via Cloudinary",
+        "Gestão de usuários e permissões",
+        "Analytics e estatísticas",
+        "Sistema de notificações",
+        "Autosave de rascunhos",
+        "Preview de posts antes da publicação"
+      ]
+    },
+    {
+      "name": "Deployment_Strategy",
+      "entityType": "deployment",
+      "observations": [
+        "Frontend: Deploy automático via Vercel",
+        "Backend: Deploy serverless via AWS SAM",
+        "Environment variables sincronizadas",
+        "CI/CD com GitHub Actions",
+        "Zero downtime deployments",
+        "Rollback automático em caso de erro",
+        "Monitoramento de performance",
+        "Logs centralizados"
+      ]
+    },
+    {
+      "name": "Monitoring_Analytics",
+      "entityType": "monitoring",
+      "observations": [
+        "Vercel Analytics para frontend",
+        "CloudWatch para backend",
+        "Core Web Vitals monitoring",
+        "Error tracking e alertas",
+        "Performance monitoring",
+        "User analytics e comportamento",
+        "API usage tracking",
+        "Database performance monitoring"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "rainer-portfolio-integration",
+      "to": "Frontend_Backend_Communication",
+      "relationType": "enables"
+    },
+    {
+      "from": "rainer-portfolio-integration",
+      "to": "Authentication_Flow",
+      "relationType": "secures"
+    },
+    {
+      "from": "rainer-portfolio-integration",
+      "to": "Data_Flow",
+      "relationType": "manages"
+    },
+    {
+      "from": "rainer-portfolio-integration",
+      "to": "Blog_System",
+      "relationType": "powers"
+    },
+    {
+      "from": "rainer-portfolio-integration",
+      "to": "Dashboard_Integration",
+      "relationType": "provides"
+    },
+    {
+      "from": "rainer-portfolio-integration",
+      "to": "Deployment_Strategy",
+      "relationType": "deployed_via"
+    },
+    {
+      "from": "rainer-portfolio-integration",
+      "to": "Monitoring_Analytics",
+      "relationType": "monitored_by"
+    },
+    {
+      "from": "Authentication_Flow",
+      "to": "Data_Flow",
+      "relationType": "protects"
+    },
+    {
+      "from": "Blog_System",
+      "to": "Dashboard_Integration",
+      "relationType": "managed_by"
+    }
+  ],
+  "context": {
+    "systemStatus": "Production Ready",
+    "architectureLevel": "Enterprise Grade",
+    "integrationLevel": "Complete",
+    "securityLevel": "Enterprise",
+    "monitoringLevel": "Comprehensive",
+    "deploymentLevel": "Automated",
+    "maintainability": "High",
+    "scalability": "Serverless Auto-scaling"
+  }
+}

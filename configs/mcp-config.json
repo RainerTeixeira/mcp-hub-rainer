@@ -1,0 +1,86 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"],
+      "memory": {
+        "enabled": true,
+        "persist": true,
+        "persistencePath": "C:\\Desenvolvimento\\MCPs\\memory",
+        "maxMemories": 1000,
+        "autoSaveInterval": 30000,
+        "contextWindowSize": 20,
+        "embeddingModel": "all-MiniLM-L6-v2"
+      },
+      "server": {
+        "host": "localhost",
+        "port": 2500,
+        "logLevel": "info"
+      },
+      "browser": {
+        "headless": true,
+        "timeout": 30000
+      }
+    },
+    "git-manager": {
+      "command": "node",
+      "args": ["./dist/mcp-servers/git-manager.js"],
+      "config": "./configs/mcp-git-manager.json",
+      "server": {
+        "host": "localhost",
+        "port": 3002,
+        "logLevel": "info"
+      }
+    },
+    "filesystem-manager": {
+      "command": "node",
+      "args": ["./dist/mcp-servers/filesystem-manager.js"],
+      "config": "./configs/mcp-filesystem-manager.json",
+      "server": {
+        "host": "localhost",
+        "port": 3003,
+        "logLevel": "info"
+      }
+    },
+    "ai-assistant": {
+      "command": "node",
+      "args": ["./dist/mcp-servers/ai-assistant.js"],
+      "config": "./configs/mcp-ai-assistant.json",
+      "server": {
+        "host": "localhost",
+        "port": 3004,
+        "logLevel": "info"
+      }
+    },
+    "project-manager": {
+      "command": "node",
+      "args": ["./dist/mcp-servers/project-manager.js"],
+      "config": "./configs/mcp-project-manager.json",
+      "server": {
+        "host": "localhost",
+        "port": 3005,
+        "logLevel": "info"
+      }
+    },
+    "monitor": {
+      "command": "node",
+      "args": ["./dist/mcp-servers/monitor.js"],
+      "config": "./configs/mcp-monitor.json",
+      "server": {
+        "host": "localhost",
+        "port": 3006,
+        "logLevel": "info"
+      }
+    }
+  },
+  "memory": {
+    "autoSave": {
+      "enabled": true,
+      "interval": 30000
+    },
+    "retrieval": {
+      "topK": 5,
+      "minRelevanceScore": 0.7
+    }
+  }
+}

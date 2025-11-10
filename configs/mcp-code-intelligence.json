@@ -1,0 +1,40 @@
+{
+  "name": "code-intelligence",
+  "version": "1.0.0",
+  "description": "MCP Server for intelligent code analysis, refactoring, and command execution",
+  "api": {
+    "url": "http://localhost:4000",
+    "prefix": "api"
+  },
+  "tools": {
+    "analyze_code": {
+      "enabled": true,
+      "defaultFocus": "all"
+    },
+    "refactor_code": {
+      "enabled": true
+    },
+    "exec_command": {
+      "enabled": true,
+      "allowedCommands": [
+        "npm",
+        "yarn",
+        "pnpm",
+        "node",
+        "npx",
+        "prisma",
+        "tsc",
+        "ts-node",
+        "jest",
+        "eslint",
+        "prettier",
+        "git",
+        "ls",
+        "cat",
+        "pwd",
+        "echo"
+      ]
+    }
+  }
+}
+

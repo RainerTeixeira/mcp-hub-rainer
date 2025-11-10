@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "code-intelligence": {
+      "command": "docker",
+      "args": [
+        "exec",
+        "-i",
+        "rainers-code-intelligence-mcp",
+        "node",
+        "server.js"
+      ],
+      "env": {
+        "NEXT_PUBLIC_API_URL": "http://localhost:4000",
+        "API_PREFIX": "api"
+      }
+    }
+  }
+}
+

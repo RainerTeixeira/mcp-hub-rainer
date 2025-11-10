@@ -1,0 +1,142 @@
+{
+  "template": {
+    "name": "backend-nestjs",
+    "type": "backend",
+    "version": "1.0.0",
+    "description": "Template para projetos backend com NestJS, TypeScript e arquitetura moderna",
+    "technologies": [
+      "NestJS 11",
+      "TypeScript 5.x",
+      "Fastify 4",
+      "Prisma ORM",
+      "Jest Testing",
+      "Docker",
+      "Swagger/OpenAPI"
+    ]
+  },
+  "entities": [
+    {
+      "name": "NestJS Backend Template",
+      "entityType": "project_template",
+      "observations": [
+        "Template baseado no rainer-portfolio-backend",
+        "Arquitetura modular com dependency injection",
+        "TypeScript strict mode habilitado",
+        "Fastify para alta performance HTTP",
+        "Prisma ORM para type-safe database access",
+        "Jest para testes unitários e integração",
+        "Docker Compose para ambiente de desenvolvimento",
+        "Swagger UI para documentação automática da API",
+        "Estrutura de pastas organizada por módulos",
+        "Configuração de linting (ESLint + Prettier)",
+        "Sistema de logging estruturado com Pino",
+        "Validação de dados com Zod schemas",
+        "Configuração de CORS e segurança",
+        "Health checks endpoints",
+        "Environment variables tipadas"
+      ]
+    },
+    {
+      "name": "Backend Architecture",
+      "entityType": "architecture_pattern",
+      "observations": [
+        "Modular architecture com NestJS modules",
+        "Controller -> Service -> Repository pattern",
+        "DTOs para validação de entrada e saída",
+        "Guards para autenticação e autorização",
+        "Interceptors para transformação de dados",
+        "Filters para tratamento de erros",
+        "Pipes para validação e transformação",
+        "Custom decorators para metadata",
+        "Configuration module para environment",
+        "Database module para Prisma connection"
+      ]
+    },
+    {
+      "name": "Database Setup",
+      "entityType": "configuration",
+      "observations": [
+        "Prisma schema com modelos tipados",
+        "Migrations automáticas",
+        "Seed scripts para dados iniciais",
+        "Connection pooling configurado",
+        "Transaction support",
+        "Soft delete implementation",
+        "Audit fields (createdAt, updatedAt)",
+        "Indexes otimizados para performance",
+        "Relationships bem definidas",
+        "Database health checks"
+      ]
+    },
+    {
+      "name": "Testing Strategy",
+      "entityType": "quality_assurance",
+      "observations": [
+        "Unit tests para services e utilities",
+        "Integration tests para controllers",
+        "E2E tests para fluxos completos",
+        "Test database isolado",
+        "Mocking de dependências externas",
+        "Coverage reports configurados",
+        "Test fixtures e factories",
+        "Custom test utilities",
+        "CI/CD integration",
+        "Performance testing básico"
+      ]
+    },
+    {
+      "name": "Security Configuration",
+      "entityType": "security",
+      "observations": [
+        "Helmet para security headers",
+        "CORS configurado adequadamente",
+        "Rate limiting implementado",
+        "Input validation com Zod",
+        "SQL injection prevention",
+        "XSS protection",
+        "JWT token management",
+        "Password hashing com bcrypt",
+        "Environment variables seguras",
+        "Error handling sem vazamento de dados"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "NestJS Backend Template",
+      "to": "Backend Architecture",
+      "relationType": "implements"
+    },
+    { "from": "NestJS Backend Template", "to": "Database Setup", "relationType": "includes" },
+    { "from": "NestJS Backend Template", "to": "Testing Strategy", "relationType": "includes" },
+    {
+      "from": "NestJS Backend Template",
+      "to": "Security Configuration",
+      "relationType": "includes"
+    },
+    { "from": "Backend Architecture", "to": "Database Setup", "relationType": "integrates_with" },
+    { "from": "Testing Strategy", "to": "Security Configuration", "relationType": "validates" }
+  ],
+  "structure": {
+    "src": {
+      "modules": ["auth", "users", "common", "config", "database"],
+      "common": ["decorators", "filters", "guards", "interceptors", "pipes", "utils"],
+      "config": ["app.config.ts", "database.config.ts", "jwt.config.ts"]
+    },
+    "tests": {
+      "unit": "src/**/*.spec.ts",
+      "integration": "src/**/*.integration.ts",
+      "e2e": "test/**/*.e2e-spec.ts"
+    },
+    "scripts": [
+      "build",
+      "start",
+      "start:dev",
+      "start:prod",
+      "test",
+      "test:watch",
+      "test:e2e",
+      "test:cov"
+    ]
+  }
+}

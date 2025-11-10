@@ -1,0 +1,146 @@
+{
+  "entities": [
+    {
+      "name": "Rainer Portfolio Ecosystem",
+      "entityType": "project_ecosystem",
+      "observations": [
+        "Ecosistema completo de portfólio profissional",
+        "Versão: 2.0.0 Enterprise Edition",
+        "Status: Production Ready",
+        "Arquitetura: Full-Stack com separação de responsabilidades",
+        "Frontend: Next.js 15 + React 19 + TypeScript",
+        "Backend: NestJS 11 + Fastify + TypeScript",
+        "Infraestrutura: AWS Lambda + DynamoDB + Cognito",
+        "Deploy: Frontend na Vercel, Backend serverless AWS",
+        "Domínio principal: https://rainersoft.com.br",
+        "API Backend: https://rui.rainersoft.com.br",
+        "Objetivo: Demonstrar expertise técnica e profissional",
+        "Funcionalidades: Blog, Dashboard administrativo, Sistema de comentários",
+        "Qualidade: Enterprise-grade com 99%+ cobertura de testes",
+        "Performance: Lighthouse 95+, Core Web Vitals otimizados",
+        "Segurança: Autenticação AWS Cognito, validação Zod, sanitização",
+        "Acessibilidade: WCAG 2.1 AA compliant",
+        "PWA: Suporte completo para instalação em dispositivos móveis"
+      ]
+    },
+    {
+      "name": "Portfolio Frontend",
+      "entityType": "project",
+      "observations": [
+        "Aplicação Next.js 15 com React 19",
+        "TypeScript 100% type-safe",
+        "Tailwind CSS 4.x para styling",
+        "PWA com suporte universal (iOS, Android, Desktop)",
+        "Design System com 200+ tokens centralizados",
+        "Error Boundary global com tratamento de erros",
+        "Sistema de logging estruturado",
+        "Analytics tracking e performance monitoring",
+        "Tema claro/escuro com persistência",
+        "Acessibilidade WCAG 2.1 AA",
+        "SEO otimizado com meta tags dinâmicas",
+        "60 componentes organizados por categoria",
+        "20+ custom hooks enterprise",
+        "Validação com React Hook Form + Zod",
+        "Performance: Lighthouse 95+, TTI < 3s"
+      ]
+    },
+    {
+      "name": "Portfolio Backend",
+      "entityType": "project",
+      "observations": [
+        "API NestJS 11 com Fastify 4",
+        "TypeScript 5.5 strict mode",
+        "Arquitetura híbrida: MongoDB (dev) + DynamoDB (prod)",
+        "Autenticação AWS Cognito integrada",
+        "65 endpoints REST documentados",
+        "Swagger UI interativo",
+        "893 testes com 99.57% cobertura",
+        "Deploy serverless AWS Lambda",
+        "Docker Compose para ambiente local",
+        "Sistema de logs automático com Pino",
+        "Segurança: Helmet + CORS + Zod validation",
+        "Categorização hierárquica de posts",
+        "Sistema de comentários com threads",
+        "Notificações e bookmarks",
+        "Health checks e monitoramento"
+      ]
+    },
+    {
+      "name": "Portfolio Integration",
+      "entityType": "integration_layer",
+      "observations": [
+        "Camada de integração entre frontend e backend",
+        "Autenticação JWT via AWS Cognito",
+        "Seleção dinâmica de banco de dados",
+        "Sincronização de dados entre MongoDB e DynamoDB",
+        "Fluxos de autenticação e autorização",
+        "Gerenciamento de estado global",
+        "Cache inteligente com React Query",
+        "Error handling centralizado",
+        "Rate limiting e throttling",
+        "Monitoramento de performance end-to-end"
+      ]
+    },
+    {
+      "name": "AWS Infrastructure",
+      "entityType": "infrastructure",
+      "observations": [
+        "Lambda Functions para API serverless",
+        "DynamoDB para dados de produção",
+        "AWS Cognito para autenticação",
+        "S3 para assets estáticos",
+        "CloudFront para CDN",
+        "IAM roles e políticas de segurança",
+        "CloudWatch para logs e monitoramento",
+        "X-Ray para tracing distribuído",
+        "SAM (Serverless Application Model)",
+        "Infrastructure as Code com YAML"
+      ]
+    },
+    {
+      "name": "Development Workflow",
+      "entityType": "workflow",
+      "observations": [
+        "Git Flow com branches organizados",
+        "Code review obrigatório via Pull Requests",
+        "CI/CD com GitHub Actions",
+        "Testes automatizados (unit, integration, e2e)",
+        "Linting com ESLint + Prettier",
+        "Type checking com TypeScript strict",
+        "SonarQube para análise de qualidade",
+        "Deploy automático para staging e produção",
+        "Backup automático de dados",
+        "Monitoramento contínuo de performance"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "Rainer Portfolio Ecosystem",
+      "to": "Portfolio Frontend",
+      "relationType": "includes"
+    },
+    { "from": "Rainer Portfolio Ecosystem", "to": "Portfolio Backend", "relationType": "includes" },
+    {
+      "from": "Rainer Portfolio Ecosystem",
+      "to": "Portfolio Integration",
+      "relationType": "includes"
+    },
+    {
+      "from": "Rainer Portfolio Ecosystem",
+      "to": "AWS Infrastructure",
+      "relationType": "deployed_on"
+    },
+    {
+      "from": "Rainer Portfolio Ecosystem",
+      "to": "Development Workflow",
+      "relationType": "managed_by"
+    },
+    { "from": "Portfolio Frontend", "to": "Portfolio Backend", "relationType": "consumes" },
+    { "from": "Portfolio Integration", "to": "Portfolio Frontend", "relationType": "connects" },
+    { "from": "Portfolio Integration", "to": "Portfolio Backend", "relationType": "connects" },
+    { "from": "Portfolio Backend", "to": "AWS Infrastructure", "relationType": "deployed_on" },
+    { "from": "Development Workflow", "to": "Portfolio Frontend", "relationType": "manages" },
+    { "from": "Development Workflow", "to": "Portfolio Backend", "relationType": "manages" }
+  ]
+}

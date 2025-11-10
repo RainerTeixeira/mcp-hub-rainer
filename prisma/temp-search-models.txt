@@ -1,0 +1,26 @@
+model SearchIndex {
+  id         String   @id @default(uuid())
+  entityType String
+  entityId   String
+  title      String
+  content    String
+  tags       String[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([entityType, entityId])
+  @@map("search_index")
+}
+
+model SearchHistory {
+  id        String   @id @default(uuid())
+  query     String
+  userId    String
+  filters   Json?    @default("{}")
+  results   Json?    @default("{}")
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("search_history")
+}

@@ -1,0 +1,68 @@
+{
+  "id": "monitor",
+  "name": "Monitor MCP",
+  "description": "Módulo para monitoramento de sistema e métricas",
+  "version": "1.0.0",
+  "monitoring": {
+    "system": {
+      "cpu": true,
+      "memory": true,
+      "disk": true,
+      "network": true,
+      "processes": true
+    },
+    "application": {
+      "performance": true,
+      "errors": true,
+      "requests": true,
+      "responseTime": true,
+      "throughput": true
+    },
+    "database": {
+      "connections": true,
+      "queries": true,
+      "slowQueries": true,
+      "locks": true,
+      "size": true
+    },
+    "alerts": {
+      "enabled": true,
+      "thresholds": {
+        "cpu": 80,
+        "memory": 85,
+        "disk": 90,
+        "responseTime": 5000,
+        "errorRate": 5
+      },
+      "channels": ["email", "slack", "webhook"]
+    }
+  },
+  "metrics": {
+    "collection": {
+      "interval": 30,
+      "retention": "30d",
+      "storage": "influxdb"
+    },
+    "dashboards": {
+      "system": true,
+      "application": true,
+      "database": true,
+      "custom": true
+    }
+  },
+  "ui": {
+    "enabled": true,
+    "port": 3006,
+    "features": {
+      "realTimeDashboard": true,
+      "historicalData": true,
+      "alertManagement": true,
+      "customMetrics": true,
+      "exportData": true
+    }
+  },
+  "logging": {
+    "level": "info",
+    "file": "./logs/monitor.log"
+  }
+}

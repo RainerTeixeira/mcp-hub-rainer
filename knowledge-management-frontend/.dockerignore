@@ -1,0 +1,34 @@
+# Docker ignore file for frontend
+node_modules
+.next
+out
+dist
+coverage
+.nyc_output
+.git
+.gitignore
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# Test files
+test
+test-results
+*.spec.ts
+*.test.ts
+playwright.config.ts
+
+# Documentation
+*.md
+!README.md
+
+# Build artifacts
+*.tsbuildinfo
+.next/cache
+

@@ -1,0 +1,38 @@
+{
+  "id": "database-viewer",
+  "name": "Database Viewer MCP",
+  "description": "Módulo para visualização e gerenciamento do banco de dados",
+  "version": "1.0.0",
+  "database": {
+    "type": "postgresql",
+    "host": "localhost",
+    "port": 5432,
+    "username": "postgres",
+    "password": "postgres",
+    "database": "mcp_hub_test",
+    "schema": "public",
+    "ssl": false,
+    "maxConnections": 10,
+    "idleTimeoutMillis": 10000
+  },
+  "ui": {
+    "enabled": true,
+    "port": 3001,
+    "auth": {
+      "enabled": true,
+      "username": "admin",
+      "password": "admin123"
+    }
+  },
+  "features": {
+    "queryEditor": true,
+    "schemaVisualization": true,
+    "dataExplorer": true,
+    "queryHistory": true,
+    "exportData": true
+  },
+  "logging": {
+    "level": "debug",
+    "file": "./logs/db-viewer.log"
+  }
+}

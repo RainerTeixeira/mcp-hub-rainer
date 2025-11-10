@@ -1,0 +1,24 @@
+{
+  "name": "code-intelligence-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server for intelligent code analysis, refactoring, and command execution",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "dotenv": "^16.4.5"
+  },
+  "keywords": [
+    "mcp",
+    "code-analysis",
+    "ai",
+    "refactoring"
+  ],
+  "author": "Rainer",
+  "license": "MIT"
+}
+

@@ -1,0 +1,40 @@
+# Docker ignore file
+node_modules
+npm-debug.log
+.next
+dist
+coverage
+.nyc_output
+.git
+.gitignore
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# Test files
+test
+*.spec.ts
+*.test.ts
+jest.config.js
+
+# Documentation
+docs
+*.md
+!README.md
+
+# Temporary files
+storage/temp/*
+!storage/temp/.gitkeep
+memory/execution-logs/*
+!memory/execution-logs/.gitkeep
+
+# Build artifacts
+*.tsbuildinfo
+tsconfig.tsbuildinfo

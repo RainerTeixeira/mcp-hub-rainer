@@ -1,0 +1,71 @@
+{
+  "name": "rainer-portfolio-integration",
+  "type": "integration",
+  "path": "C:\\Desenvolvimento\\MCPs\\projects\\rainer-portfolio-integration",
+  "createdAt": "2025-10-20T16:30:00.000Z",
+  "lastModified": "2025-10-20T17:00:00.000Z",
+  "globalIntegration": {
+    "partOf": "rainer-portfolio-ecosystem",
+    "developer": "Rainer Teixeira",
+    "knowledgeHub": "C:\\Desenvolvimento\\MCPs",
+    "template": "integration-layer"
+  },
+  "version": "1.0.0",
+  "description": "Integração completa entre rainer-portfolio-frontend e rainer-portfolio-backend",
+  "settings": {
+    "autoBackup": true,
+    "maxMemoryItems": 1500,
+    "knowledgeGraph": true,
+    "persistentMemory": true
+  },
+  "projects": {
+    "frontend": {
+      "name": "rainer-portfolio-frontend",
+      "path": "C:\\Desenvolvimento\\rainer-portfolio-frontend",
+      "type": "frontend",
+      "version": "2.0.0",
+      "endpoints": {
+        "development": "http://localhost:2000",
+        "production": "https://rainersoft.com.br"
+      }
+    },
+    "backend": {
+      "name": "rainer-portfolio-backend",
+      "path": "C:\\Desenvolvimento\\rainer-portfolio-backend",
+      "type": "backend",
+      "version": "4.2.0",
+      "endpoints": {
+        "development": "http://localhost:4000",
+        "production": "https://api.rainersoft.com.br",
+        "swagger": "http://localhost:4000/docs"
+      }
+    }
+  },
+  "integration": {
+    "architecture": "Full-Stack Portfolio System",
+    "communication": "REST API + JWT Authentication",
+    "deployment": "Frontend: Vercel | Backend: AWS Lambda",
+    "database": "MongoDB (dev) + DynamoDB (prod)",
+    "authentication": "AWS Cognito + JWT",
+    "monitoring": "CloudWatch + Vercel Analytics"
+  },
+  "features": [
+    "Autenticação integrada Frontend ↔ Backend",
+    "API REST completa com 65 endpoints",
+    "Dashboard administrativo com editor TipTap",
+    "Sistema de blog dinâmico",
+    "Upload de imagens Cloudinary",
+    "Comentários e interações sociais",
+    "Sistema de notificações",
+    "Analytics e monitoramento",
+    "PWA Universal",
+    "Deploy automatizado"
+  ],
+  "workflows": {
+    "development": "Frontend (localhost:2000) ↔ Backend (localhost:4000)",
+    "production": "Frontend (Vercel) ↔ Backend (AWS Lambda)",
+    "authentication": "AWS Cognito → JWT → API Authorization",
+    "dataFlow": "Frontend → Backend API → Database",
+    "deployment": "GitHub → Vercel (Frontend) + AWS SAM (Backend)"
+  }
+}

@@ -1,0 +1,441 @@
+# ============================================================================
+# RAINER'S MCP HUB - Docker Compose Configuration
+# ============================================================================
+# Este arquivo define todos os serviços necessários para executar a aplicação
+# incluindo banco de dados, aplicação principal e servidores MCP.
+#
+# Profiles disponíveis:
+#   - dev: Serviços de desenvolvimento (backend + frontend + postgres)
+#   - prod: Serviços de produção (backend + frontend + postgres)
+#   - mcp: Servidores MCP (code-intelligence, git-manager, filesystem, database-viewer)
+#   - test: Serviços para testes E2E (test-runner + postgres)
+#
+# Uso:
+#   docker-compose --profile dev up -d        # Inicia serviços de desenvolvimento (backend + frontend)
+#   docker-compose --profile prod up -d       # Inicia serviços de produção (backend + frontend)
+#   docker-compose --profile mcp up -d        # Inicia servidores MCP
+#   docker-compose --profile test up -d       # Executa testes E2E
+#   docker-compose --profile dev --profile mcp up -d  # Inicia tudo (dev + MCPs)
+# ============================================================================
+
+services:
+  # ============================================================================
+  # BANCO DE DADOS
+  # ============================================================================
+  # Serviço PostgreSQL compartilhado por todos os serviços da aplicação
+  # Inclui healthcheck para garantir que está pronto antes de iniciar dependências
+  # ============================================================================
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: rainers-mcp-hub-postgres
+    environment:
+      # Configurações do banco de dados (definidas no .env)
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      # Diretório de dados PostgreSQL (evita conflitos)
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      # Expõe a porta do PostgreSQL para acesso externo
+      - '${POSTGRES_PORT}:5432'
+    volumes:
+      # Volume persistente para dados do banco
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      # Verifica se o PostgreSQL está pronto para aceitar conexões
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - mcp-network
+    restart: unless-stopped
+    # Disponível em todos os profiles
+    profiles: ['dev', 'prod', 'mcp', 'test']
+
+  # ============================================================================
+  # SERVIÇOS DA APLICAÇÃO
+  # ============================================================================
+
+  # ----------------------------------------------------------------------------
+  # Backend API (NestJS)
+  # ----------------------------------------------------------------------------
+  # Serviço backend da aplicação NestJS
+  # Inclui hot-reload para desenvolvimento e healthcheck para monitoramento
+  # ----------------------------------------------------------------------------
+
+  backend:
+    build:
+      context: .
+      target: development
+      dockerfile: Dockerfile
+    container_name: rainers-mcp-hub-backend
+    env_file:
+      - .env
+    environment:
+      # String de conexão do banco (usando nome do serviço Docker)
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+      # Configurações da aplicação
+      NODE_ENV: ${NODE_ENV:-development}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-24h}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-${JWT_SECRET}}
+      JWT_REFRESH_EXPIRES_IN: ${JWT_REFRESH_EXPIRES_IN:-7d}
+      # Porta do backend (sempre 5000)
+      PORT: ${PORT:-5000}
+      API_PREFIX: ${API_PREFIX:-api}
+      HOST: ${HOST:-0.0.0.0}
+      # CORS - permitir frontend e outras aplicações
+      # Adicione outros origins conforme necessário
+      # Frontend sempre na porta 2600 (configurado no próprio frontend)
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:2600,http://frontend:2600,http://localhost:3000,http://localhost:5173,*}
+      CORS_CREDENTIALS: ${CORS_CREDENTIALS:-true}
+    ports:
+      # Expõe a porta da API para acesso externo (outras aplicações)
+      # IMPORTANTE: Backend sempre na porta 5000
+      # Formato: '0.0.0.0:host_port:container_port' permite acesso de qualquer IP
+      - '0.0.0.0:5000:5000'
+    volumes:
+      # Mount do código para hot-reload em desenvolvimento
+      - .:/app
+      # Volume anônimo para node_modules (evita conflitos)
+      - /app/node_modules
+      # Volume para logs da aplicação
+      - app_logs:/app/logs
+      # Volumes para storage e memory
+      - ./storage:/app/storage
+      - ./memory:/app/memory
+    depends_on:
+      # Aguarda o PostgreSQL estar saudável antes de iniciar
+      postgres:
+        condition: service_healthy
+    networks:
+      # Conecta à rede Docker para comunicação interna
+      - mcp-network
+      # Permite acesso de outras aplicações na mesma rede
+      - default
+    restart: unless-stopped
+    # Disponível em desenvolvimento e produção
+    profiles: ['dev', 'prod']
+    # Expor o container para outras aplicações
+    # IMPORTANTE: Backend sempre na porta 5000
+    expose:
+      - "5000"
+    # Comando para desenvolvimento com hot-reload
+    command: npm run start:dev
+    healthcheck:
+      # Verifica se a API está respondendo corretamente
+      # IMPORTANTE: Backend sempre na porta 5000
+      test: ['CMD-SHELL', 'wget --no-verbose --tries=1 --spider http://localhost:${PORT:-5000}/api/health || exit 1']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ----------------------------------------------------------------------------
+  # Frontend (Next.js)
+  # ----------------------------------------------------------------------------
+  # Serviço frontend da aplicação Next.js
+  # Conecta-se ao backend via API
+  # ----------------------------------------------------------------------------
+
+  frontend:
+    build:
+      context: ./knowledge-management-frontend
+      dockerfile: Dockerfile
+      target: runner
+      args:
+        # Porta do frontend (lida do .env.local, padrão 2600)
+        FRONTEND_PORT: 2600
+    container_name: rainers-mcp-hub-frontend
+    env_file:
+      # Frontend usa o arquivo .env.local próprio
+      # IMPORTANTE: O .env.local deve definir PORT=2600
+      # NÃO carregar .env raiz para evitar conflito com PORT=5000 do backend
+      - ./knowledge-management-frontend/.env.local
+    environment:
+      # URL da API backend para o browser (cliente)
+      # Backend sempre na porta 5000 (configurado no backend)
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000/api}
+      # Configurações da aplicação
+      NODE_ENV: ${NODE_ENV:-production}
+      # Porta do frontend (vem do .env.local, será PORT=2600)
+      # Next.js lerá essa variável automaticamente no comando start
+      # Não definir aqui, deixar vir do .env.local
+      HOSTNAME: "0.0.0.0"
+    ports:
+      # Expõe a porta do frontend para acesso externo
+      # Frontend sempre na porta 2600 (definida no .env.local)
+      - '0.0.0.0:2600:2600'
+    depends_on:
+      # Aguarda o backend estar saudável antes de iniciar
+      backend:
+        condition: service_healthy
+    networks:
+      # Conecta à rede Docker para comunicação interna
+      - mcp-network
+      # Permite acesso de outras aplicações na mesma rede
+      - default
+    restart: unless-stopped
+    # Disponível em desenvolvimento e produção
+    profiles: ['dev', 'prod']
+    # Expor o container para outras aplicações
+    expose:
+      - "2600"
+    # Next.js usa a variável PORT do ambiente (definida no .env.local)
+    # O comando padrão 'npm run start' (next start) lerá automaticamente PORT do ambiente
+    healthcheck:
+      # Verifica se o frontend está respondendo na porta 2600
+      test: ['CMD-SHELL', 'wget --no-verbose --tries=1 --spider http://localhost:2600 || exit 1']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # ----------------------------------------------------------------------------
+  # Test Runner (E2E Tests)
+  # ----------------------------------------------------------------------------
+  # Serviço para execução de testes end-to-end
+  # Executa migrações, seed e testes automaticamente
+  # ----------------------------------------------------------------------------
+
+  test-runner:
+    build:
+      context: .
+      target: development
+      dockerfile: Dockerfile
+    container_name: rainers-mcp-hub-test-runner
+    env_file:
+      - .env
+    environment:
+      # Configurações específicas para testes
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+      NODE_ENV: test
+      JWT_SECRET: ${TEST_JWT_SECRET:-test-secret}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1h}
+      PORT: ${TEST_PORT:-2501}
+      API_PREFIX: ${API_PREFIX:-api}
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - mcp-network
+    # Disponível apenas no profile de testes
+    profiles: ['test']
+    # Pipeline de execução: gera Prisma, migra, popula e executa testes
+    command: >
+      sh -c "npm run prisma:generate &&
+             npm run prisma:migrate &&
+             npm run prisma:seed &&
+             npm run test:e2e"
+
+  # ============================================================================
+  # SERVIDORES MCP (Model Context Protocol)
+  # ============================================================================
+  # Servidores MCP que fornecem funcionalidades para o Cursor IDE
+  # Todos os servidores MCP usam stdio para comunicação com o Cursor
+  # ============================================================================
+
+  # ----------------------------------------------------------------------------
+  # Code Intelligence MCP
+  # ----------------------------------------------------------------------------
+  # Servidor MCP para análise inteligente de código e refatoração
+  # Conecta-se à API NestJS para fornecer análises usando IA do Cursor IDE
+  # ----------------------------------------------------------------------------
+
+  code-intelligence-mcp:
+    build:
+      context: .
+      dockerfile: mcp/code-intelligence/Dockerfile
+    container_name: rainers-code-intelligence-mcp
+    env_file:
+      - .env
+    environment:
+      # Configuração da API NestJS (usa nome do serviço Docker)
+      NEXT_PUBLIC_API_URL: http://backend:5000
+      API_PREFIX: ${API_PREFIX}
+
+      # Configuração do banco de dados
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+
+      # Configurações da aplicação
+      NODE_ENV: ${MCP_NODE_ENV}
+      LOG_LEVEL: ${MCP_LOG_LEVEL}
+    depends_on:
+      # Aguarda o banco de dados estar pronto
+      postgres:
+        condition: service_healthy
+      # Aguarda o backend estar pronta
+      backend:
+        condition: service_healthy
+    networks:
+      - mcp-network
+    restart: unless-stopped
+    profiles: ['mcp', 'dev', 'prod']
+    # Configurações para comunicação stdio com Cursor IDE
+    stdin_open: true
+    tty: true
+    volumes:
+      # Mount read-only do workspace para análise de código
+      - .:/workspace:ro
+    healthcheck:
+      # Verifica se o Node.js está funcionando
+      test: ['CMD-SHELL', 'node -e "process.exit(0)"']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # ----------------------------------------------------------------------------
+  # Git Manager MCP
+  # ----------------------------------------------------------------------------
+  # Servidor MCP para operações Git (commits, branches, status, diffs)
+  # Fornece funcionalidades de controle de versão para o Cursor IDE
+  # ----------------------------------------------------------------------------
+
+  git-manager-mcp:
+    build:
+      context: .
+      dockerfile: mcp/git-manager/Dockerfile
+    container_name: rainers-git-manager-mcp
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: ${MCP_NODE_ENV}
+      # PROJECT_ROOT no container Docker deve ser /workspace (onde o volume é montado)
+      # Não usar caminho do Windows dentro do container
+      PROJECT_ROOT: /workspace
+    networks:
+      - mcp-network
+    restart: unless-stopped
+    profiles: ['mcp', 'dev', 'prod']
+    stdin_open: true
+    tty: true
+    volumes:
+      # Mount do workspace para operações Git
+      # O diretório do projeto é montado em /workspace no container
+      - .:/workspace
+      # Mount do diretório .git para preservar histórico
+      - .git:/workspace/.git
+    healthcheck:
+      test: ['CMD-SHELL', 'node -e "process.exit(0)"']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # ----------------------------------------------------------------------------
+  # File System Manager MCP
+  # ----------------------------------------------------------------------------
+  # Servidor MCP para operações de arquivos (ler, escrever, listar)
+  # Fornece acesso ao sistema de arquivos para o Cursor IDE
+  # ----------------------------------------------------------------------------
+
+  filesystem-manager-mcp:
+    build:
+      context: .
+      dockerfile: mcp/filesystem-manager/Dockerfile
+    container_name: rainers-filesystem-manager-mcp
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: ${MCP_NODE_ENV}
+      # PROJECT_ROOT no container Docker deve ser /workspace (onde o volume é montado)
+      # Não usar caminho do Windows dentro do container
+      PROJECT_ROOT: /workspace
+    networks:
+      - mcp-network
+    restart: unless-stopped
+    profiles: ['mcp', 'dev', 'prod']
+    stdin_open: true
+    tty: true
+    volumes:
+      # Mount do workspace para operações de arquivos
+      # O diretório do projeto é montado em /workspace no container
+      - .:/workspace
+    healthcheck:
+      test: ['CMD-SHELL', 'node -e "process.exit(0)"']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # ----------------------------------------------------------------------------
+  # Database Viewer MCP
+  # ----------------------------------------------------------------------------
+  # Servidor MCP para visualização e consulta do banco de dados
+  # Fornece acesso ao PostgreSQL para o Cursor IDE
+  # ----------------------------------------------------------------------------
+
+  database-viewer-mcp:
+    build:
+      context: .
+      dockerfile: mcp/database-viewer/Dockerfile
+    container_name: rainers-database-viewer-mcp
+    env_file:
+      - .env
+    environment:
+      # Configurações do banco de dados
+      NODE_ENV: ${MCP_NODE_ENV}
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: ${POSTGRES_PORT}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    depends_on:
+      # Aguarda o banco de dados estar pronto
+      postgres:
+        condition: service_healthy
+    networks:
+      - mcp-network
+    restart: unless-stopped
+    profiles: ['mcp', 'dev', 'prod']
+    stdin_open: true
+    tty: true
+    healthcheck:
+      test: ['CMD-SHELL', 'node -e "process.exit(0)"']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+# ============================================================================
+# VOLUMES
+# ============================================================================
+# Volumes nomeados para persistência de dados entre reinicializações
+# ============================================================================
+
+volumes:
+  # Volume para dados do PostgreSQL
+  postgres_data:
+    name: rainers-mcp-hub-postgres-data
+    driver: local
+
+  # Volume para logs da aplicação
+  app_logs:
+    name: rainers-mcp-hub-app-logs
+    driver: local
+
+# ============================================================================
+# NETWORKS
+# ============================================================================
+# Rede Docker isolada para comunicação entre containers
+# ============================================================================
+
+networks:
+  # Rede privada para comunicação entre serviços
+  mcp-network:
+    name: rainers-mcp-network
+    driver: bridge
+    ipam:
+      config:
+        # Subnet específica para evitar conflitos
+        - subnet: 172.28.0.0/16
+  # Rede padrão para permitir acesso de outras aplicações
+  default:
+    driver: bridge
+    name: rainers-mcp-default
