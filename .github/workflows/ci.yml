@@ -67,7 +67,7 @@ jobs:
         run: npm run test:unit
 
       - name: Upload unit test coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v5
         with:
           file: ./coverage/unit/lcov.info
           flags: unit
@@ -129,7 +129,7 @@ jobs:
         run: npm run test:integration
 
       - name: Upload integration test coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v5
         with:
           file: ./coverage/integration/lcov.info
           flags: integration
@@ -199,7 +199,7 @@ jobs:
         run: npm run test:e2e
 
       - name: Upload e2e test coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v5
         with:
           file: ./coverage/e2e/lcov.info
           flags: e2e
