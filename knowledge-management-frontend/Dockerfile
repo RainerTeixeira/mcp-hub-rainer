@@ -4,7 +4,7 @@
 # Build otimizado para produção
 # ============================================================================
 
-FROM node:18-alpine AS base
+FROM node:25-alpine AS base
 
 # Instalar dependências do sistema
 RUN apk add --no-cache libc6-compat
