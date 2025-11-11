@@ -1,5 +1,5 @@
 # Stage de desenvolvimento para testes
-FROM node:18-alpine as development
+FROM node:25-alpine as development
 
 # Instalar OpenSSL, curl, wget e outras bibliotecas necessárias
 RUN apk add --no-cache openssl libc6-compat curl wget
@@ -37,7 +37,7 @@ ENV PORT=5000
 CMD ["npm", "run", "start:dev"]
 
 # Stage de produção
-FROM node:18-alpine as production
+FROM node:25-alpine as production
 
 # Instalar OpenSSL, curl, wget e outras bibliotecas necessárias
 RUN apk add --no-cache openssl libc6-compat curl wget
